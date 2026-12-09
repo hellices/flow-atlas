@@ -2,7 +2,7 @@
 name: flow-atlas
 description: Map and check cross-component HTTP flows in a monorepo with the deterministic `atlas` CLI. Use before adding or changing a route, a client call or a registry entry (tool, event, artifact), when finding where a request breaks between components, when writing a flow or walking a journey against the code, and before opening a PR on such a change.
 license: MIT
-compatibility: Requires Node.js 20+ and the atlas CLI from this repository (npx github:hellices/flow-atlas, or npm install -g github:hellices/flow-atlas). Reads git; writes only to --out.
+compatibility: Requires Node.js 20+ and the atlas CLI at the release tag of this skill's version (npx github:hellices/flow-atlas#v0.3.0, or npm install -g github:hellices/flow-atlas#v0.3.0). Reads git; writes only to --out.
 metadata:
   version: "0.3.0"
   schema: flow-atlas.dev/v1alpha1
@@ -29,7 +29,7 @@ a journey and in which order, and decisions. atlas checks what you write against
 ## Setup
 
 - `atlas --help` lists the commands; `atlas trace --help` and the like give one. Without a global install, run
-  `npx github:hellices/flow-atlas --help`, or ask the user to install it.
+  `npx github:hellices/flow-atlas#v0.3.0 --help` (the release this skill is written for), or ask the user to install it.
 - The configuration is `<root>/atlas.config.yaml`, `<out>/atlas.config.yaml`, or `--config <file>`. With none, write
   one first (`references/config.md`, "Order of work").
 - atlas writes to `<root>/.atlas` by default. When the repository must not change, or the task says not to change

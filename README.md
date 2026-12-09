@@ -13,7 +13,7 @@ flow-atlas shows those gaps while the agent works, instead of in a later review.
 
 ```bash
 git clone https://github.com/hellices/flow-atlas && cd flow-atlas
-npx github:hellices/flow-atlas check --root fixtures/shop
+npx github:hellices/flow-atlas#v0.3.0 check --root fixtures/shop
 ```
 
 ## Contents
@@ -110,9 +110,11 @@ How atlas reads each framework and client library is measured against the framew
 Requires Node.js 20 or later.
 
 ```bash
-npx github:hellices/flow-atlas --help        # run without installing; prepare builds it on install
-npm install -g github:hellices/flow-atlas    # install the atlas command
+npx github:hellices/flow-atlas#v0.3.0 --help      # run without installing; prepare builds it on install
+npm install -g github:hellices/flow-atlas#v0.3.0  # install the atlas command
 ```
+
+The `#v0.3.0` tag pins the release; drop it to run the latest `main`.
 
 Recent npm versions may ask before running install scripts. If `prepare` is blocked, install the packed release
 instead (`npm install -g <flow-atlas-x.y.z.tgz URL>`).
@@ -132,8 +134,8 @@ npx skills add hellices/flow-atlas              # skills.sh CLI, into any detect
 ```
 
 Or copy the directory into your host's skills directory (for example `.github/skills/` or `.agents/skills/`).
-The agent runs the `atlas` command [installed above](#install), or through `npx github:hellices/flow-atlas` when it
-is not installed.
+The agent runs the `atlas` command [installed above](#install), or through `npx github:hellices/flow-atlas#v0.3.0`
+(the release the skill names) when it is not installed.
 
 ### Who does what
 
