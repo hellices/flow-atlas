@@ -128,6 +128,7 @@ and other hosts load it the same way. The repository is also an [Agent Plugin](h
 ```bash
 copilot plugin install hellices/flow-atlas       # GitHub Copilot CLI, as a plugin
 gh skill install hellices/flow-atlas flow-atlas  # GitHub CLI 2.90 or later, the skill alone
+npx skills add hellices/flow-atlas              # skills.sh CLI, into any detected agent
 ```
 
 Or copy the directory into your host's skills directory (for example `.github/skills/` or `.agents/skills/`).
