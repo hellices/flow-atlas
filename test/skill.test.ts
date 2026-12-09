@@ -115,4 +115,15 @@ describe("the repository is an Agent Plugin", () => {
     expect([manifest.version, fm.metadata.version]).toEqual([pkg.version, pkg.version]);
     expect([manifest.license, fm.license]).toEqual([pkg.license, pkg.license]);
   });
+  // Skill audits flag code fetched from an unpinned repository, so the skill and the README run the release tag.
+  it("runs the CLI from the release tag of that version", () => {
+    const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
+    for (const file of ["../skills/flow-atlas/SKILL.md", "../README.md"]) {
+      // The whole ref, so a prerelease such as #v0.3.0-rc.1 does not pass for 0.3.0; a sentence's final dot is prose.
+      const text = readFileSync(new URL(file, import.meta.url), "utf8");
+      const refs = (text.match(/github:hellices\/flow-atlas(?:#[\w.+-]*)?/g) ?? []).map((ref) => ref.replace(/\.$/, ""));
+      expect(refs.length, file).toBeGreaterThan(0);
+      for (const ref of refs) expect(ref, file).toBe(`github:hellices/flow-atlas#v${pkg.version}`);
+    }
+  });
 });
